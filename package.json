@@ -10,6 +10,9 @@
     "web": "npm run web --workspace @taketo/mobile",
     "photos": "node apps/mobile/scripts/gen-photos.mjs",
     "build:web": "npm exec --workspace @taketo/mobile -- expo export --platform web",
-    "typecheck": "npm exec --workspace @taketo/mobile -- tsc --noEmit"
+    "typecheck": "npm exec --workspace @taketo/mobile -- tsc --noEmit",
+    "site": "npm run dev --workspace @taketo/site",
+    "build:site": "npm run build --workspace @taketo/site",
+    "build:vercel": "node scripts/build-vercel.mjs"
   }
 }

@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@theme {
+  --color-background: #fcfcfb;
+  --color-foreground: #111418;
+  --color-ink: #0f172a;
+  --color-muted: #f3f4f5;
+  --color-muted-foreground: #646a72;
+  --color-border: #e3e5e8;
+  --color-tint: #f6f7f8;
+  --color-brand: #00a67e;
+  --color-brand-bright: #19d3a2;
+  --color-sun: #ffd43b;
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+}
+
+/* Grifo amarelo do título. */
+.grifo {
+  background: linear-gradient(transparent 72%, rgb(255 212 59 / 0.75) 72%, rgb(255 212 59 / 0.75) 94%, transparent 94%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
