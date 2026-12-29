@@ -14,9 +14,17 @@ export type Owner = {
   id: string;
   firstName: string;
   verified: boolean;
+  /** Tempo típico de resposta, ex.: "~1 h". */
+  responseTime: string;
+  memberSince: number;
 };
 
 export type ItemLevel = 'iniciante' | 'intermediario' | 'avancado';
+
+/** Datas no formato AAAA-MM-DD, ambas inclusivas. */
+export type DateRange = { start: string; end: string };
+
+export type Review = { author: string; rating: number; date: string; text: string };
 
 export type Item = {
   id: string;
@@ -25,20 +33,32 @@ export type Item = {
   /** Bairro ou praia onde o dono entrega/retira. */
   neighborhood: string;
   distanceKm: number;
+  /** Localização aproximada: o endereço exato só vai após a reserva. */
+  lat: number;
+  lng: number;
   /** Preço por dia em centavos, já com as taxas da plataforma. */
   pricePerDayCents: number;
+  /** Caução bloqueada no cartão e devolvida após a devolução do item. */
+  depositCents: number;
   rating: number;
   reviewCount: number;
   owner: Owner;
   level?: ItemLevel;
   highlight?: string;
+  description: string;
+  includes: string[];
   instantBook: boolean;
   insuranceIncluded: boolean;
   delivery: boolean;
   photoCount: number;
   /** Cores do degradê usado enquanto não há foto real. */
   placeholder: [string, string];
+  /** Períodos já reservados por outras pessoas. */
+  bookedRanges: DateRange[];
+  reviews: Review[];
 };
+
+export type PickupMethod = 'retirada' | 'entrega';
 
 /** Etapas de uma reserva (desvios: cancelada e em disputa). */
 export type BookingStatus =
@@ -51,4 +71,21 @@ export type BookingStatus =
   | 'cancelada'
   | 'em_disputa';
 
-export type DateRange = { start: string; end: string };
+export type Quote = {
+  days: number;
+  subtotalCents: number;
+  deliveryCents: number;
+  totalCents: number;
+  depositCents: number;
+};
+
+export type Booking = {
+  id: string;
+  itemId: string;
+  range: DateRange;
+  pickup: PickupMethod;
+  message?: string;
+  status: BookingStatus;
+  quote: Quote;
+  createdAt: string;
+};

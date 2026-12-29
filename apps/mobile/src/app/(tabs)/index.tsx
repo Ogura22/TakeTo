@@ -1,4 +1,5 @@
-import { CATEGORIES, ITEMS, formatDateRange, type CategoryId, type Item } from '@taketo/shared';
+import { CATEGORIES, ITEMS, formatDateRange, formatPrice, getItem, type CategoryId, type Item } from '@taketo/shared';
+import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -7,8 +8,11 @@ import { CategoryRail } from '@/components/explore/category-rail';
 import { ItemCard } from '@/components/explore/item-card';
 import { ResultsBar, type QuickFilter, type ViewMode } from '@/components/explore/results-bar';
 import { SearchHeader } from '@/components/explore/search-header';
+import { ItemRow } from '@/components/item-row';
+import { ItemsMap } from '@/components/map/items-map';
 import { DEMO } from '@/constants/demo';
 import { colors, spacing } from '@/constants/theme';
+import { useStore } from '@/data/store';
 import { GRID_GAP, PAGE_PADDING, useResponsive } from '@/hooks/use-responsive';
 import { soon } from '@/lib/soon';
 
@@ -33,11 +37,16 @@ function toggle(set: ReadonlySet<string>, id: string) {
   return next;
 }
 
+function openItem(id: string) {
+  router.push({ pathname: '/item/[id]', params: { id } });
+}
+
 export default function ExploreScreen() {
   const [category, setCategory] = useState<CategoryId>('surf');
   const [mode, setMode] = useState<ViewMode>('lista');
   const [filters, setFilters] = useState<ReadonlySet<string>>(new Set());
-  const [saved, setSaved] = useState<ReadonlySet<string>>(new Set(['i2']));
+  const [selectedPin, setSelectedPin] = useState<string | null>(null);
+  const { saved, toggleSaved } = useStore();
   const { topNav, columns, frameWidth, cardWidth } = useResponsive();
   const grid = columns > 1;
 
@@ -50,6 +59,12 @@ export default function ExploreScreen() {
         .sort((a, b) => a.distanceKm - b.distanceKm),
     [category, filters],
   );
+
+  const pins = useMemo(
+    () => items.map((i) => ({ id: i.id, lat: i.lat, lng: i.lng, label: formatPrice(i.pricePerDayCents) })),
+    [items],
+  );
+  const selectedItem = selectedPin ? getItem(selectedPin) : undefined;
 
   const header = (
     <View style={topNav && styles.wideHeader}>
@@ -64,18 +79,55 @@ export default function ExploreScreen() {
           onPressFilters={() => soon('A tela de filtros')}
         />
       )}
-      <CategoryRail categories={CATEGORIES} selected={category} onSelect={setCategory} />
+      <CategoryRail
+        categories={CATEGORIES}
+        selected={category}
+        onSelect={(c) => {
+          setCategory(c);
+          setSelectedPin(null);
+        }}
+      />
       <ResultsBar
         title={current.listTitle}
         count={items.length}
         mode={mode}
-        onModeChange={(m) => (m === 'mapa' ? soon('O mapa') : setMode(m))}
+        onModeChange={(m) => {
+          setMode(m);
+          setSelectedPin(null);
+        }}
         filters={QUICK_FILTERS}
         active={filters}
         onToggleFilter={(id) => setFilters((f) => toggle(f, id))}
       />
     </View>
   );
+
+  if (mode === 'mapa') {
+    return (
+      <SafeAreaView style={styles.safe} edges={topNav ? [] : ['top']}>
+        <View style={[styles.mapHeader, { width: frameWidth }]}>{header}</View>
+        <View style={styles.mapArea}>
+          {/* key: ao trocar categoria/filtros o mapa reenquadra os pinos. */}
+          <ItemsMap
+            key={`${category}-${[...filters].join(',')}`}
+            pins={pins}
+            selectedId={selectedPin}
+            onSelect={setSelectedPin}
+          />
+          {selectedItem && (
+            <View style={[styles.mapCard, topNav && styles.mapCardWide]}>
+              <ItemRow item={selectedItem} onPress={() => openItem(selectedItem.id)} />
+            </View>
+          )}
+          {items.length === 0 && (
+            <View style={styles.mapEmpty}>
+              <Text style={styles.emptyTitle}>Nada com esses filtros</Text>
+            </View>
+          )}
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safe} edges={topNav ? [] : ['top']}>
@@ -101,8 +153,8 @@ export default function ExploreScreen() {
             item={item}
             emoji={current.emoji}
             saved={saved.has(item.id)}
-            onToggleSave={() => setSaved((s) => toggle(s, item.id))}
-            onPress={() => soon('A página do item')}
+            onToggleSave={() => toggleSaved(item.id)}
+            onPress={() => openItem(item.id)}
             style={grid ? { width: cardWidth, marginHorizontal: 0, marginBottom: GRID_GAP } : undefined}
           />
         )}
@@ -118,6 +170,19 @@ const styles = StyleSheet.create({
   listWide: { paddingBottom: 48 },
   wideHeader: { paddingTop: spacing.sm, paddingBottom: spacing.sm },
   row: { paddingHorizontal: PAGE_PADDING, gap: GRID_GAP },
+  mapHeader: { alignSelf: 'center' },
+  mapArea: { flex: 1 },
+  mapCard: { position: 'absolute', left: 16, right: 16, bottom: 100 },
+  mapCardWide: { left: 24, right: undefined, bottom: 24, width: 380 },
+  mapEmpty: {
+    position: 'absolute',
+    top: 16,
+    alignSelf: 'center',
+    backgroundColor: colors.surface,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 999,
+  },
   empty: { alignItems: 'center', padding: spacing.xxl, gap: spacing.xs },
   emptyTitle: { fontSize: 16, fontWeight: '700', color: colors.text },
   emptyText: { fontSize: 14, color: colors.textMuted, textAlign: 'center' },

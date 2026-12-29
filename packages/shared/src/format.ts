@@ -1,3 +1,5 @@
+import { daysInRange, parseDay } from './dates';
+
 const brl = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
   currency: 'BRL',
@@ -17,23 +19,25 @@ export function formatDistance(km: number): string {
   return `${km.toFixed(1).replace('.', ',')} km`;
 }
 
-const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+export const WEEKDAYS_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+export const MONTHS_SHORT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+export const MONTHS_LONG = [
+  'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+  'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
+];
 
-function parseDay(iso: string): Date {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d);
+/** Ex.: "Sáb, 4 jan". */
+export function formatDay(iso: string): string {
+  const date = parseDay(iso);
+  return `${WEEKDAYS_SHORT[date.getDay()]}, ${date.getDate()} ${MONTHS_SHORT[date.getMonth()]}`;
 }
 
-function formatDay(date: Date): string {
-  return `${WEEKDAYS[date.getDay()]}, ${date.getDate()} ${MONTHS[date.getMonth()]}`;
+export function formatDays(days: number): string {
+  return days === 1 ? '1 diária' : `${days} diárias`;
 }
 
 /** Ex.: "Sáb, 4 jan → Dom, 5 jan · 2 diárias" (datas inclusivas). */
 export function formatDateRange(startIso: string, endIso: string): string {
-  const start = parseDay(startIso);
-  const end = parseDay(endIso);
-  const days = Math.round((end.getTime() - start.getTime()) / 86_400_000) + 1;
-  const label = days === 1 ? '1 diária' : `${days} diárias`;
-  return `${formatDay(start)} → ${formatDay(end)} · ${label}`;
+  const days = daysInRange({ start: startIso, end: endIso });
+  return `${formatDay(startIso)} → ${formatDay(endIso)} · ${formatDays(days)}`;
 }

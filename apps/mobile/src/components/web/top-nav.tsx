@@ -6,6 +6,7 @@ import { Icon, type IconName } from '@/components/icon';
 import { DEMO } from '@/constants/demo';
 import { colors, radius, shadow } from '@/constants/theme';
 import { MAX_CONTENT_WIDTH, PAGE_PADDING } from '@/hooks/use-responsive';
+import { HOME } from '@/lib/routes';
 import { soon } from '@/lib/soon';
 
 const LINKS: { href: Href; path: string; label: string; icon: IconName }[] = [
@@ -39,7 +40,7 @@ export function TopNav() {
   return (
     <View style={styles.bar}>
       <View style={styles.inner}>
-        <Link href="/" accessibilityLabel="TakeTo, página inicial">
+        <Link href={HOME} accessibilityLabel="TakeTo, página inicial">
           <Text style={styles.logo}>
             Take<Text style={styles.logoAccent}>To</Text>
           </Text>
