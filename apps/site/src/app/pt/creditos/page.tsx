@@ -3,7 +3,7 @@ import { Creditos } from "@/components/creditos";
 
 export const metadata: Metadata = {
   title: "Créditos das fotos",
-  alternates: { languages: { "pt-BR": "/creditos", en: "/en/credits" } },
+  alternates: { languages: { en: "/credits", "pt-BR": "/pt/creditos" } },
 };
 
 export default function Page() {

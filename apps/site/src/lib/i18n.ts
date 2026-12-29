@@ -1,6 +1,6 @@
 import type { CategoryId } from "@taketo/shared";
 
-// Textos da landing em português (padrão, em /) e inglês (em /en).
+// Textos da landing em inglês (padrão, em /) e português (em /pt).
 // O app ainda é só em português: os botões das duas versões levam para ele.
 
 export type Locale = "pt" | "en";
@@ -9,8 +9,8 @@ export const LOCALES: Locale[] = ["pt", "en"];
 
 /** Caminho de cada página em cada idioma, para o botão de troca de idioma. */
 export const PATHS = {
-  home: { pt: "/", en: "/en" },
-  creditos: { pt: "/creditos", en: "/en/credits" },
+  home: { pt: "/pt", en: "/" },
+  creditos: { pt: "/pt/creditos", en: "/credits" },
 } satisfies Record<string, Record<Locale, string>>;
 
 export type PageKey = keyof typeof PATHS;
@@ -29,6 +29,7 @@ export const dict = {
     ],
     entrar: "Entrar",
     abrirApp: "Abrir o app",
+    abrirAppCurto: "Abrir app",
     homeAria: "TakeTo, página inicial",
     hero: {
       eyebrow: "Aluguel entre pessoas · Equipamento esportivo",
@@ -143,6 +144,7 @@ export const dict = {
     ],
     entrar: "Log in",
     abrirApp: "Open the app",
+    abrirAppCurto: "Open app",
     homeAria: "TakeTo, home page",
     hero: {
       eyebrow: "Peer-to-peer rentals · Sports gear",

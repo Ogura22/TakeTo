@@ -36,7 +36,7 @@ compatível com o SDK). Veja `apps/mobile/AGENTS.md`.
 
 Os botões levam ao app web. O endereço vem de `NEXT_PUBLIC_APP_URL`
 (padrão: `http://localhost:8081`, o Expo local). Os números da página (cidades,
-equipamentos, menor diária) saem de `@taketo/shared`. Créditos das fotos em `/creditos`.
+equipamentos, menor diária) saem de `@taketo/shared`. Inglês é o idioma padrão (`/`, `/credits`); português em `/pt` e `/pt/creditos`.
 
 ## Deploy na Vercel
 

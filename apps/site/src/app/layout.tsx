@@ -13,23 +13,23 @@ const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "TakeTo — alugue equipamento esportivo de quem mora perto",
+    default: "TakeTo — rent sports gear from people nearby",
     template: "%s · TakeTo",
   },
   description:
-    "Bike, ski, snowboard, SUP, skate e barraca por dia, de quem tem o equipamento parado perto de você. Reserva, pagamento e caução no mesmo app.",
+    "Bikes, skis, snowboards, SUPs, skateboards and tents by the day, from neighbors whose gear is sitting idle. Booking, payment and deposit in one app.",
   openGraph: {
-    title: "TakeTo — alugue o equipamento, escolha a aventura",
-    description: "Equipamento esportivo de quem mora perto, por dia.",
+    title: "TakeTo — rent the gear, pick your adventure",
+    description: "Sports gear from people nearby, by the day.",
     images: ["/fotos/hero-snow.jpg"],
-    locale: "pt_BR",
+    locale: "en_US",
     type: "website",
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body className="min-h-dvh overflow-x-hidden font-sans">{children}</body>
     </html>
   );

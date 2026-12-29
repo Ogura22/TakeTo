@@ -5,6 +5,11 @@
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/en", "destination": "/", "permanent": false },
+    { "source": "/en/credits", "destination": "/credits", "permanent": false },
+    { "source": "/creditos", "destination": "/pt/creditos", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/app", "destination": "/app/index.html" },
     { "source": "/app/(.*)", "destination": "/app/index.html" }

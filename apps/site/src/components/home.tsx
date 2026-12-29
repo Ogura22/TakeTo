@@ -23,7 +23,7 @@ export function Home({ locale }: { locale: Locale }) {
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-14 pb-16 sm:px-6 lg:grid-cols-[1fr_1.12fr] lg:pt-20 lg:pb-20">
             <div>
               <Eyebrow>{t.hero.eyebrow}</Eyebrow>
-              <h1 className="mt-6 text-[52px] leading-[0.96] font-bold tracking-[-0.03em] text-balance sm:text-7xl lg:text-[74px]">
+              <h1 className="mt-6 text-[46px] leading-[0.96] min-[400px]:text-[52px] font-bold tracking-[-0.03em] text-balance sm:text-7xl lg:text-[74px]">
                 {t.hero.linha1}
                 <br />
                 <span className="grifo">{t.hero.grifo}</span> <span className="text-brand">{t.hero.destaque}</span>
@@ -86,7 +86,7 @@ export function Home({ locale }: { locale: Locale }) {
                   />
                 </div>
               </div>
-              <div className="absolute -top-5 -right-2 grid size-[104px] rotate-10 place-items-center rounded-full border border-ink/10 bg-sun text-center text-[12px] leading-tight font-bold sm:-right-5 sm:size-[118px] sm:text-[13px]">
+              <div className="absolute -top-5 right-0 grid size-[104px] rotate-10 place-items-center rounded-full border border-ink/10 bg-sun text-center text-[12px] leading-tight font-bold sm:-right-5 sm:size-[118px] sm:text-[13px]">
                 <span>
                   {t.hero.sticker[0]}
                   <span className="block text-[26px] font-extrabold tracking-[-0.03em] sm:text-3xl">{menorDiaria}</span>
