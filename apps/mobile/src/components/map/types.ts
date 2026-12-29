@@ -6,6 +6,8 @@ export type ItemsMapProps = {
   pins: MapPin[];
   selectedId?: string | null;
   onSelect: (id: string | null) => void;
+  /** Centro usado quando não há pinos (ex.: cidade escolhida). */
+  center?: { lat: number; lng: number };
   style?: StyleProp<ViewStyle>;
 };
 
@@ -18,10 +20,11 @@ export type AreaMapProps = {
 };
 
 /** Enquadramento inicial que cobre todos os pinos (com folga). */
-export function regionFor(pins: { lat: number; lng: number }[]) {
+export function regionFor(pins: { lat: number; lng: number }[], center?: { lat: number; lng: number }) {
   if (pins.length === 0) {
-    // Centro de Florianópolis.
-    return { latitude: -27.6, longitude: -48.5, latitudeDelta: 0.2, longitudeDelta: 0.2 };
+    // Sem pinos: mostra a cidade inteira (centro do Rio se nada for passado).
+    const c = center ?? { lat: -22.9519, lng: -43.2105 };
+    return { latitude: c.lat, longitude: c.lng, latitudeDelta: 0.25, longitudeDelta: 0.25 };
   }
   const lats = pins.map((p) => p.lat);
   const lngs = pins.map((p) => p.lng);

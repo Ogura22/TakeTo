@@ -32,8 +32,8 @@ function ClickAway({ onClick }: { onClick: () => void }) {
   return null;
 }
 
-export function ItemsMap({ pins, selectedId, onSelect, style }: ItemsMapProps) {
-  const region = useMemo(() => regionFor(pins), [pins]);
+export function ItemsMap({ pins, selectedId, onSelect, center, style }: ItemsMapProps) {
+  const region = useMemo(() => regionFor(pins, center), [pins, center]);
   const bounds = useMemo(
     () =>
       L.latLngBounds(

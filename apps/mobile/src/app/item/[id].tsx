@@ -1,4 +1,4 @@
-import { formatPrice, formatRating, getItem, type Item } from '@taketo/shared';
+import { formatPrice, formatRating, getCity, getItem, type Item } from '@taketo/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -7,14 +7,17 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Icon, type IconName } from '@/components/icon';
 import { Card } from '@/components/item-row';
 import { AreaMap } from '@/components/map/area-map';
-import { BackButton, Button, Divider, ItemPhoto } from '@/components/ui';
+import { BackButton, Button, Divider, ItemPhoto, photoCountOf } from '@/components/ui';
 import { EmptyState } from '@/components/empty-state';
 import { colors, radius } from '@/constants/theme';
+import { PHOTOS } from '@/data/photos.generated';
 import { useStore } from '@/data/store';
 import { MAX_CONTENT_WIDTH, PAGE_PADDING, useResponsive } from '@/hooks/use-responsive';
 
 function Gallery({ item, height, width }: { item: Item; height: number; width: number }) {
   const [page, setPage] = useState(0);
+  const count = photoCountOf(item);
+  const hasPhotos = !!PHOTOS[item.id];
   return (
     <View style={{ height }}>
       <ScrollView
@@ -24,19 +27,20 @@ function Gallery({ item, height, width }: { item: Item; height: number; width: n
         onMomentumScrollEnd={(e) => setPage(Math.round(e.nativeEvent.contentOffset.x / width))}
         onScroll={(e) => setPage(Math.round(e.nativeEvent.contentOffset.x / width))}
         scrollEventThrottle={64}>
-        {Array.from({ length: item.photoCount }, (_, i) => (
+        {Array.from({ length: count }, (_, i) => (
           <ItemPhoto
             key={i}
             item={item}
+            index={i}
             size={110}
-            // Cada "foto" varia a direção do degradê para dar sensação de galeria.
-            style={{ width, height, transform: i % 2 ? [{ scaleX: -1 }] : undefined }}
+            // Sem foto real, cada "foto" espelha o degradê para dar sensação de galeria.
+            style={{ width, height, transform: !hasPhotos && i % 2 ? [{ scaleX: -1 }] : undefined }}
           />
         ))}
       </ScrollView>
       <View style={styles.counter}>
         <Text style={styles.counterText}>
-          {page + 1}/{item.photoCount}
+          {page + 1}/{count}
         </Text>
       </View>
     </View>
@@ -146,7 +150,7 @@ export default function ItemScreen() {
 
       <Text style={styles.h2}>Onde retirar</Text>
       <Text style={[styles.body, styles.muted]}>
-        {item.neighborhood}, Florianópolis. O endereço exato chega depois da confirmação.
+        {item.neighborhood}, {getCity(item.cityId).short}. O endereço exato chega depois da confirmação.
       </Text>
       <View style={styles.map}>
         <AreaMap lat={item.lat} lng={item.lng} />

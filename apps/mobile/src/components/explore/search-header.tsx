@@ -8,18 +8,27 @@ type Props = {
   dateLabel: string;
   userInitial: string;
   hasNotifications: boolean;
+  onPressCity: () => void;
   onPressSearch: () => void;
   onPressFilters: () => void;
 };
 
-export function SearchHeader({ city, dateLabel, userInitial, hasNotifications, onPressSearch, onPressFilters }: Props) {
+export function SearchHeader({
+  city,
+  dateLabel,
+  userInitial,
+  hasNotifications,
+  onPressCity,
+  onPressSearch,
+  onPressFilters,
+}: Props) {
   return (
     <View>
       <View style={styles.top}>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Trocar cidade, atual ${city}`}>
+        <Pressable onPress={onPressCity} accessibilityRole="button" accessibilityLabel={`Trocar cidade, atual ${city}`}>
           <View style={styles.nearRow}>
             <Icon name="pin" size={13} color={colors.danger} />
-            <Text style={styles.near}>Perto de você</Text>
+            <Text style={styles.near}>Alugando em</Text>
           </View>
           <View style={styles.cityRow}>
             <Text style={styles.city}>{city}</Text>

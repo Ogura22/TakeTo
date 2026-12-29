@@ -1,9 +1,12 @@
-import { formatDateRange } from '@taketo/shared';
-import { Link, usePathname, type Href } from 'expo-router';
+import { formatDateRange, getCity } from '@taketo/shared';
+import { Link, router, usePathname, type Href } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
+import { CityPicker } from '@/components/city-picker';
 import { Icon, type IconName } from '@/components/icon';
 import { DEMO } from '@/constants/demo';
+import { useStore } from '@/data/store';
 import { colors, radius, shadow } from '@/constants/theme';
 import { MAX_CONTENT_WIDTH, PAGE_PADDING } from '@/hooks/use-responsive';
 import { HOME } from '@/lib/routes';
@@ -15,10 +18,20 @@ const LINKS: { href: Href; path: string; label: string; icon: IconName }[] = [
   { href: '/mensagens', path: '/mensagens', label: 'Mensagens', icon: 'chat' },
 ];
 
-function SearchSegment({ label, value, last }: { label: string; value: string; last?: boolean }) {
+function SearchSegment({
+  label,
+  value,
+  last,
+  onPress = () => soon('A busca'),
+}: {
+  label: string;
+  value: string;
+  last?: boolean;
+  onPress?: () => void;
+}) {
   return (
     <Pressable
-      onPress={() => soon('A busca')}
+      onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${label}: ${value}`}
       // O último campo (datas) tem o texto mais longo: ganha mais espaço.
@@ -36,9 +49,20 @@ export function TopNav() {
   const pathname = usePathname();
   const { width } = useWindowDimensions();
   const roomy = width >= 1100;
+  const { city, setCity } = useStore();
+  const [picking, setPicking] = useState(false);
 
   return (
     <View style={styles.bar}>
+      <CityPicker
+        visible={picking}
+        value={city}
+        onClose={() => setPicking(false)}
+        onChange={(c) => {
+          setCity(c);
+          router.navigate(HOME);
+        }}
+      />
       <View style={styles.inner}>
         <Link href={HOME} accessibilityLabel="TakeTo, página inicial">
           <Text style={styles.logo}>
@@ -48,7 +72,7 @@ export function TopNav() {
 
         <View style={styles.search} accessibilityRole="search">
           {roomy && <SearchSegment label="O que" value="Qualquer equipamento" />}
-          <SearchSegment label="Onde" value={DEMO.city} />
+          <SearchSegment label="Onde" value={getCity(city).name} onPress={() => setPicking(true)} />
           <SearchSegment label="Quando" value={formatDateRange(DEMO.dates.start, DEMO.dates.end)} last />
           <Pressable
             onPress={() => soon('A busca')}

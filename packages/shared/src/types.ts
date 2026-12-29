@@ -10,6 +10,17 @@ export type Category = {
   emoji: string;
 };
 
+export type CityId = 'rj' | 'sp';
+
+export type City = {
+  id: CityId;
+  /** Ex.: "Rio de Janeiro, RJ". */
+  name: string;
+  short: string;
+  lat: number;
+  lng: number;
+};
+
 export type Owner = {
   id: string;
   firstName: string;
@@ -29,6 +40,7 @@ export type Review = { author: string; rating: number; date: string; text: strin
 export type Item = {
   id: string;
   categoryId: CategoryId;
+  cityId: CityId;
   title: string;
   /** Bairro ou praia onde o dono entrega/retira. */
   neighborhood: string;

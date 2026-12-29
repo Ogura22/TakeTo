@@ -1,5 +1,6 @@
 import type { Item } from '@taketo/shared';
 import { categoryOf } from '@taketo/shared';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
@@ -7,6 +8,7 @@ import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors, radius } from '@/constants/theme';
+import { PHOTOS } from '@/data/photos.generated';
 import { HOME } from '@/lib/routes';
 
 // Peças pequenas reutilizadas pelas telas.
@@ -34,18 +36,43 @@ export function BackButton({ style }: { style?: StyleProp<ViewStyle> }) {
   );
 }
 
-/** Foto do item; enquanto não há fotos reais, um degradê com o emoji. */
+/** Quantas fotos o item tem (reais, se existirem; senão as de exemplo). */
+export function photoCountOf(item: Item): number {
+  return PHOTOS[item.id]?.length ?? item.photoCount;
+}
+
+/**
+ * Foto do item. Usa a foto real de assets/items quando existe; senão, um
+ * degradê com o emoji da categoria. `index` escolhe a foto (0 = capa).
+ */
 export function ItemPhoto({
   item,
   size,
+  index = 0,
   style,
   children,
 }: {
   item: Item;
   size: number;
+  index?: number;
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }) {
+  const photo = PHOTOS[item.id]?.[index];
+  if (photo) {
+    return (
+      <View style={[styles.photo, style]}>
+        <Image
+          source={photo}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          transition={200}
+          accessibilityLabel={item.title}
+        />
+        {children}
+      </View>
+    );
+  }
   return (
     <LinearGradient
       colors={item.placeholder}

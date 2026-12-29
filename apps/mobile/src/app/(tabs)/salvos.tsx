@@ -1,4 +1,4 @@
-import { ITEMS, categoryOf } from '@taketo/shared';
+import { ITEMS } from '@taketo/shared';
 import { router } from 'expo-router';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -39,7 +39,6 @@ export default function SavedScreen() {
         renderItem={({ item }) => (
           <ItemCard
             item={item}
-            emoji={categoryOf(item).emoji}
             saved
             onToggleSave={() => toggleSaved(item.id)}
             onPress={() => router.push({ pathname: '/item/[id]', params: { id: item.id } })}

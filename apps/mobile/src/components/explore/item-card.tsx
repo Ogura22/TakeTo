@@ -1,14 +1,13 @@
 import { formatDistance, formatPrice, formatRating, type Item } from '@taketo/shared';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Icon } from '@/components/icon';
+import { ItemPhoto, photoCountOf } from '@/components/ui';
 import { colors, radius, shadow, spacing } from '@/constants/theme';
 
 type Props = {
   item: Item;
-  emoji: string;
   saved: boolean;
   onToggleSave: () => void;
   onPress: () => void;
@@ -16,7 +15,7 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-export function ItemCard({ item, emoji, saved, onToggleSave, onPress, style }: Props) {
+export function ItemCard({ item, saved, onToggleSave, onPress, style }: Props) {
   // Mouse em cima (só acontece na web): o card "sobe" um pouco.
   const [hovered, setHovered] = useState(false);
   const badge = item.insuranceIncluded
@@ -38,13 +37,7 @@ export function ItemCard({ item, emoji, saved, onToggleSave, onPress, style }: P
         accessibilityRole="button"
         accessibilityLabel={`${item.title}, ${formatPrice(item.pricePerDayCents)} por dia, nota ${formatRating(item.rating)}`}
         style={({ pressed }) => pressed && styles.pressed}>
-        <LinearGradient
-          colors={item.placeholder}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.photo}>
-          <Text style={styles.photoEmoji}>{emoji}</Text>
-
+        <ItemPhoto item={item} size={72} style={styles.photo}>
           {badge && (
             <View style={styles.badge}>
               <Icon name={badge.icon} size={12} color={badge.color} />
@@ -53,11 +46,11 @@ export function ItemCard({ item, emoji, saved, onToggleSave, onPress, style }: P
           )}
 
           <View style={styles.dots}>
-            {Array.from({ length: item.photoCount }, (_, i) => (
+            {Array.from({ length: photoCountOf(item) }, (_, i) => (
               <View key={i} style={[styles.dot, i === 0 && styles.dotOn]} />
             ))}
           </View>
-        </LinearGradient>
+        </ItemPhoto>
 
         <View style={styles.info}>
           <View style={styles.titleRow}>
@@ -123,7 +116,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  photoEmoji: { fontSize: 72 },
   badge: {
     position: 'absolute',
     top: 12,

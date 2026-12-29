@@ -8,6 +8,7 @@
   "scripts": {
     "mobile": "npm run start --workspace @taketo/mobile",
     "web": "npm run web --workspace @taketo/mobile",
+    "photos": "node apps/mobile/scripts/gen-photos.mjs",
     "build:web": "npm exec --workspace @taketo/mobile -- expo export --platform web",
     "typecheck": "npm exec --workspace @taketo/mobile -- tsc --noEmit"
   }

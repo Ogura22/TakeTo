@@ -7,11 +7,11 @@ import { regionFor, type ItemsMapProps } from './types';
 
 // iOS e Android: react-native-maps (Apple Maps / Google Maps).
 // A versão web está em items-map.web.tsx (Leaflet + OpenStreetMap).
-export function ItemsMap({ pins, selectedId, onSelect, style }: ItemsMapProps) {
+export function ItemsMap({ pins, selectedId, onSelect, center, style }: ItemsMapProps) {
   return (
     <MapView
       style={[styles.map, style]}
-      initialRegion={regionFor(pins)}
+      initialRegion={regionFor(pins, center)}
       onPress={() => onSelect(null)}
       showsUserLocation={false}
       toolbarEnabled={false}>

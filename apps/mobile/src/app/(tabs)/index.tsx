@@ -1,9 +1,19 @@
-import { CATEGORIES, ITEMS, formatDateRange, formatPrice, getItem, type CategoryId, type Item } from '@taketo/shared';
+import {
+  CATEGORIES,
+  ITEMS,
+  formatDateRange,
+  formatPrice,
+  getCity,
+  getItem,
+  type CategoryId,
+  type Item,
+} from '@taketo/shared';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { CityPicker } from '@/components/city-picker';
 import { CategoryRail } from '@/components/explore/category-rail';
 import { ItemCard } from '@/components/explore/item-card';
 import { ResultsBar, type QuickFilter, type ViewMode } from '@/components/explore/results-bar';
@@ -46,18 +56,20 @@ export default function ExploreScreen() {
   const [mode, setMode] = useState<ViewMode>('lista');
   const [filters, setFilters] = useState<ReadonlySet<string>>(new Set());
   const [selectedPin, setSelectedPin] = useState<string | null>(null);
-  const { saved, toggleSaved } = useStore();
+  const [pickingCity, setPickingCity] = useState(false);
+  const { saved, toggleSaved, city, setCity } = useStore();
   const { topNav, columns, frameWidth, cardWidth } = useResponsive();
   const grid = columns > 1;
+  const cityInfo = getCity(city);
 
   const current = CATEGORIES.find((c) => c.id === category) ?? CATEGORIES[0];
 
   const items = useMemo(
     () =>
-      ITEMS.filter((i) => i.categoryId === category)
+      ITEMS.filter((i) => i.cityId === city && i.categoryId === category)
         .filter((i) => [...filters].every((f) => FILTER_TESTS[f]?.(i) ?? true))
         .sort((a, b) => a.distanceKm - b.distanceKm),
-    [category, filters],
+    [city, category, filters],
   );
 
   const pins = useMemo(
@@ -68,13 +80,23 @@ export default function ExploreScreen() {
 
   const header = (
     <View style={topNav && styles.wideHeader}>
+      <CityPicker
+        visible={pickingCity}
+        value={city}
+        onClose={() => setPickingCity(false)}
+        onChange={(c) => {
+          setCity(c);
+          setSelectedPin(null);
+        }}
+      />
       {/* No PC a busca fica na barra de navegação do topo. */}
       {!topNav && (
         <SearchHeader
-          city={DEMO.city}
+          city={cityInfo.name}
           dateLabel={formatDateRange(DEMO.dates.start, DEMO.dates.end)}
           userInitial={DEMO.userInitial}
           hasNotifications
+          onPressCity={() => setPickingCity(true)}
           onPressSearch={() => soon('A busca')}
           onPressFilters={() => soon('A tela de filtros')}
         />
@@ -109,8 +131,9 @@ export default function ExploreScreen() {
         <View style={styles.mapArea}>
           {/* key: ao trocar categoria/filtros o mapa reenquadra os pinos. */}
           <ItemsMap
-            key={`${category}-${[...filters].join(',')}`}
+            key={`${city}-${category}-${[...filters].join(',')}`}
             pins={pins}
+            center={cityInfo}
             selectedId={selectedPin}
             onSelect={setSelectedPin}
           />
@@ -143,15 +166,23 @@ export default function ExploreScreen() {
         contentContainerStyle={[styles.list, { width: frameWidth }, topNav && styles.listWide]}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
-          <View style={styles.empty}>
-            <Text style={styles.emptyTitle}>Nada com esses filtros</Text>
-            <Text style={styles.emptyText}>Tente remover algum filtro ou trocar as datas.</Text>
-          </View>
+          filters.size > 0 ? (
+            <View style={styles.empty}>
+              <Text style={styles.emptyTitle}>Nada com esses filtros</Text>
+              <Text style={styles.emptyText}>Tente remover algum filtro ou trocar as datas.</Text>
+            </View>
+          ) : (
+            <View style={styles.empty}>
+              <Text style={styles.emptyTitle}>
+                Ainda não há {current.listTitle.toLowerCase()} em {cityInfo.short}
+              </Text>
+              <Text style={styles.emptyText}>Veja outra categoria ou troque de cidade.</Text>
+            </View>
+          )
         }
         renderItem={({ item }) => (
           <ItemCard
             item={item}
-            emoji={current.emoji}
             saved={saved.has(item.id)}
             onToggleSave={() => toggleSaved(item.id)}
             onPress={() => openItem(item.id)}

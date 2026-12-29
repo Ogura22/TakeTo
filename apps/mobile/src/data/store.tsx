@@ -5,6 +5,7 @@ import {
   quote,
   type Booking,
   type BookingStatus,
+  type CityId,
   type DateRange,
   type PickupMethod,
 } from '@taketo/shared';
@@ -14,16 +15,20 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 // navegador. As telas só usam useStore(); quando o Supabase entrar, trocamos
 // a implementação daqui sem mexer nelas.
 
-const STORAGE_KEY = 'taketo:v1';
+// v2: itens passaram de Florianópolis para RJ/SP; dados da v1 são descartados.
+const STORAGE_KEY = 'taketo:v2';
 
-type Persisted = { saved: string[]; bookings: Booking[] };
+type Persisted = { saved: string[]; bookings: Booking[]; city: CityId };
 
-const INITIAL: Persisted = { saved: ['i2'], bookings: [] };
+const INITIAL: Persisted = { saved: ['i2'], bookings: [], city: 'rj' };
 
 export type NewBooking = { itemId: string; range: DateRange; pickup: PickupMethod; message?: string };
 
 type Store = {
   ready: boolean;
+  /** Cidade escolhida na busca (Explorar e mapa mostram só ela). */
+  city: CityId;
+  setCity: (city: CityId) => void;
   saved: ReadonlySet<string>;
   bookings: Booking[];
   toggleSaved: (itemId: string) => void;
@@ -67,6 +72,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const store = useMemo<Store>(
     () => ({
       ready,
+      city: data.city,
+      setCity: (city) => setData((d) => ({ ...d, city })),
       saved: new Set(data.saved),
       bookings: data.bookings,
       toggleSaved: (itemId) =>
@@ -93,7 +100,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       },
       cancelBooking: (bookingId) => setStatus(bookingId, () => 'cancelada'),
       advanceBooking: (bookingId) => setStatus(bookingId, (b) => nextStatus(b.status) ?? b.status),
-      resetAll: () => setData(INITIAL),
+      resetAll: () => setData((d) => ({ ...INITIAL, city: d.city })),
     }),
     [data, ready, setStatus],
   );
