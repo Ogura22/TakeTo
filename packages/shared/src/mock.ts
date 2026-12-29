@@ -5,6 +5,7 @@ import type { Category, City, CityId, Item, Owner, Review } from './types';
 export const CITIES: City[] = [
   { id: 'rj', name: 'Rio de Janeiro, RJ', short: 'Rio de Janeiro', lat: -22.9519, lng: -43.2105 },
   { id: 'sp', name: 'São Paulo, SP', short: 'São Paulo', lat: -23.5613, lng: -46.6565 },
+  { id: 'floripa', name: 'Florianópolis, SC', short: 'Florianópolis', lat: -27.6, lng: -48.49 },
 ];
 
 export function getCity(id: CityId): City {
@@ -25,6 +26,8 @@ const pedro: Owner = { id: 'u2', firstName: 'Pedro', verified: true, responseTim
 const julia: Owner = { id: 'u3', firstName: 'Júlia', verified: false, responseTime: '~3 h', memberSince: 2025 };
 const caio: Owner = { id: 'u4', firstName: 'Caio', verified: true, responseTime: '~1 h', memberSince: 2022 };
 const bia: Owner = { id: 'u5', firstName: 'Bia', verified: true, responseTime: '~20 min', memberSince: 2024 };
+const lu: Owner = { id: 'u7', firstName: 'Lu', verified: true, responseTime: '~15 min', memberSince: 2022 };
+const gui: Owner = { id: 'u8', firstName: 'Gui', verified: false, responseTime: '~2 h', memberSince: 2025 };
 const rafa: Owner = { id: 'u6', firstName: 'Rafa', verified: true, responseTime: '~2 h', memberSince: 2023 };
 
 const REVIEWS: Review[] = [
@@ -193,6 +196,81 @@ export const ITEMS: Item[] = [
     includes: ['Barraca', '2 sacos de dormir', '2 isolantes', 'Fogareiro'],
     instantBook: true, insuranceIncluded: false, delivery: true, photoCount: 4,
     placeholder: ['#d9f99d', '#3f6212'],
+  }),
+
+  // ---------------- Florianópolis ----------------
+  item({
+    id: 'i17', cityId: 'floripa', categoryId: 'surf', title: `Longboard 9'0" Single Fin`, neighborhood: 'Praia Mole',
+    distanceKm: 1.4, lat: -27.6017, lng: -48.4326, pricePerDayCents: 6000, depositCents: 30000,
+    rating: 4.9, reviewCount: 63, owner: lu, level: 'iniciante', highlight: 'Clássica e estável',
+    description: 'Longboard single fin com bastante remada, ótima para as manhãs de mar pequeno na Praia Mole. Entrego na areia.',
+    includes: ['Leash', 'Parafina', 'Capa'],
+    instantBook: true, insuranceIncluded: true, delivery: true, photoCount: 3,
+    placeholder: ['#fde68a', '#d97706'],
+  }),
+  item({
+    id: 'i18', cityId: 'floripa', categoryId: 'surf', title: `Fish 5'10" Quad`, neighborhood: 'Joaquina',
+    distanceKm: 3.1, lat: -27.6285, lng: -48.4488, pricePerDayCents: 7000, depositCents: 40000,
+    rating: 4.8, reviewCount: 24, owner: gui, level: 'intermediario', highlight: 'Rápida nas ondas cheias',
+    description: 'Fish quadriquilha que corre muito nas ondas cheias da Joaquina. Bom volume para quem já fica de pé com facilidade.',
+    includes: ['Leash', 'Quilhas'],
+    instantBook: false, insuranceIncluded: true, delivery: false, photoCount: 3,
+    placeholder: ['#fca5a5', '#b91c1c'],
+    bookedRanges: [{ start: '2027-01-05', end: '2027-01-07' }],
+  }),
+  item({
+    id: 'i19', cityId: 'floripa', categoryId: 'surf', title: `Softboard 7'6"`, neighborhood: 'Barra da Lagoa',
+    distanceKm: 6.4, lat: -27.5745, lng: -48.4248, pricePerDayCents: 4000, depositCents: 15000,
+    rating: 4.7, reviewCount: 41, owner: lu, level: 'iniciante', highlight: 'Para a primeira onda',
+    description: 'Prancha de espuma leve e segura, ideal para aprender no canto protegido da Barra da Lagoa.',
+    includes: ['Leash'],
+    instantBook: true, insuranceIncluded: false, delivery: true, photoCount: 2,
+    placeholder: ['#7dd3fc', '#0284c7'],
+  }),
+  item({
+    id: 'i20', cityId: 'floripa', categoryId: 'surf', title: 'Bodyboard 42"', neighborhood: 'Campeche',
+    distanceKm: 9.1, lat: -27.6795, lng: -48.4805, pricePerDayCents: 2500, depositCents: 10000,
+    rating: 4.6, reviewCount: 18, owner: gui, highlight: 'Com pé de pato',
+    description: 'Bodyboard com núcleo de polipropileno e pé de pato tamanho 40/41. Diversão garantida no Campeche.',
+    includes: ['Leash de pulso', 'Pé de pato'],
+    instantBook: true, insuranceIncluded: false, delivery: false, photoCount: 2,
+    placeholder: ['#f9a8d4', '#be185d'],
+  }),
+  item({
+    id: 'i21', cityId: 'floripa', categoryId: 'sup', title: `SUP 10'6" com remo`, neighborhood: 'Lagoa da Conceição',
+    distanceKm: 3.9, lat: -27.5968, lng: -48.4702, pricePerDayCents: 8500, depositCents: 50000,
+    rating: 4.9, reviewCount: 35, owner: lu, highlight: 'Retirada na beira da Lagoa',
+    description: 'SUP estável para remar na Lagoa da Conceição até a Costa da Lagoa. Retire já na água, perto da Avenida das Rendeiras.',
+    includes: ['Remo', 'Colete', 'Leash'],
+    instantBook: true, insuranceIncluded: true, delivery: false, photoCount: 3,
+    placeholder: ['#5eead4', '#0f766e'],
+  }),
+  item({
+    id: 'i22', cityId: 'floripa', categoryId: 'bike', title: 'Mountain bike aro 26', neighborhood: 'Lagoa da Conceição',
+    distanceKm: 3.5, lat: -27.6012, lng: -48.4737, pricePerDayCents: 6000, depositCents: 40000,
+    rating: 4.7, reviewCount: 21, owner: gui, highlight: 'Boa para as trilhas da ilha',
+    description: 'MTB com suspensão dianteira e 24 marchas. Encara a trilha da Costa da Lagoa e as subidas do Morro da Lagoa.',
+    includes: ['Capacete', 'Cadeado'],
+    instantBook: false, insuranceIncluded: true, delivery: true, photoCount: 3,
+    placeholder: ['#bef264', '#4d7c0f'],
+  }),
+  item({
+    id: 'i23', cityId: 'floripa', categoryId: 'bike', title: 'Bike de passeio', neighborhood: 'Santo Antônio de Lisboa',
+    distanceKm: 12.8, lat: -27.5065, lng: -48.5195, pricePerDayCents: 4000, depositCents: 25000,
+    rating: 4.8, reviewCount: 15, owner: lu, highlight: 'Para o pôr do sol na baía',
+    description: 'Bike confortável para pedalar pela orla de Santo Antônio de Lisboa e Sambaqui no fim da tarde.',
+    includes: ['Cadeado', 'Cestinha'],
+    instantBook: true, insuranceIncluded: false, delivery: true, photoCount: 2,
+    placeholder: ['#93c5fd', '#1d4ed8'],
+  }),
+  item({
+    id: 'i24', cityId: 'floripa', categoryId: 'camping', title: 'Barraca 3 pessoas', neighborhood: 'Rio Tavares',
+    distanceKm: 7.3, lat: -27.6452, lng: -48.4801, pricePerDayCents: 4500, depositCents: 20000,
+    rating: 4.6, reviewCount: 12, owner: gui, highlight: 'Montagem em 5 minutos',
+    description: 'Barraca leve para 3 pessoas, perfeita para acampar na Lagoinha do Leste ou em Naufragados.',
+    includes: ['Estacas', 'Sobreteto', 'Bolsa'],
+    instantBook: false, insuranceIncluded: false, delivery: true, photoCount: 2,
+    placeholder: ['#d6d3d1', '#57534e'],
   }),
 ];
 

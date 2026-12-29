@@ -10,7 +10,7 @@ export type Category = {
   emoji: string;
 };
 
-export type CityId = 'rj' | 'sp';
+export type CityId = 'rj' | 'sp' | 'floripa';
 
 export type City = {
   id: CityId;
