@@ -45,11 +45,13 @@ export function ItemCard({ item, saved, onToggleSave, onPress, style }: Props) {
             </View>
           )}
 
-          <View style={styles.dots}>
-            {Array.from({ length: photoCountOf(item) }, (_, i) => (
-              <View key={i} style={[styles.dot, i === 0 && styles.dotOn]} />
-            ))}
-          </View>
+          {photoCountOf(item) > 1 && (
+            <View style={styles.dots}>
+              {Array.from({ length: photoCountOf(item) }, (_, i) => (
+                <View key={i} style={[styles.dot, i === 0 && styles.dotOn]} />
+              ))}
+            </View>
+          )}
         </ItemPhoto>
 
         <View style={styles.info}>
