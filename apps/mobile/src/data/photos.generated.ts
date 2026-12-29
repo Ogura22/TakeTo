@@ -25,4 +25,12 @@ export const PHOTOS: Record<string, number[]> = {
   i22: [require('../../assets/items/i22-1.jpg')],
   i23: [require('../../assets/items/i23-1.jpg')],
   i24: [require('../../assets/items/i24-1.jpg')],
+  i25: [require('../../assets/items/i25-1.jpg')],
+  i26: [require('../../assets/items/i26-1.jpg')],
+  i27: [require('../../assets/items/i27-1.jpg')],
+  i28: [require('../../assets/items/i28-1.jpg')],
+  i29: [require('../../assets/items/i29-1.jpg')],
+  i30: [require('../../assets/items/i30-1.jpg')],
+  i31: [require('../../assets/items/i31-1.jpg')],
+  i32: [require('../../assets/items/i32-1.jpg')],
 };

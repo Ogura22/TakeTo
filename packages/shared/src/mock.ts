@@ -6,6 +6,8 @@ export const CITIES: City[] = [
   { id: 'rj', name: 'Rio de Janeiro, RJ', short: 'Rio de Janeiro', lat: -22.9519, lng: -43.2105 },
   { id: 'sp', name: 'São Paulo, SP', short: 'São Paulo', lat: -23.5613, lng: -46.6565 },
   { id: 'floripa', name: 'Florianópolis, SC', short: 'Florianópolis', lat: -27.6, lng: -48.49 },
+  { id: 'malibu', name: 'Malibu, Califórnia', short: 'Malibu', lat: 34.03, lng: -118.75 },
+  { id: 'aspen', name: 'Aspen, Colorado', short: 'Aspen', lat: 39.19, lng: -106.84 },
 ];
 
 export function getCity(id: CityId): City {
@@ -28,6 +30,9 @@ const caio: Owner = { id: 'u4', firstName: 'Caio', verified: true, responseTime:
 const bia: Owner = { id: 'u5', firstName: 'Bia', verified: true, responseTime: '~20 min', memberSince: 2024 };
 const lu: Owner = { id: 'u7', firstName: 'Lu', verified: true, responseTime: '~15 min', memberSince: 2022 };
 const gui: Owner = { id: 'u8', firstName: 'Gui', verified: false, responseTime: '~2 h', memberSince: 2025 };
+const jake: Owner = { id: 'u9', firstName: 'Jake', verified: true, responseTime: '~1 h', memberSince: 2024 };
+const emily: Owner = { id: 'u10', firstName: 'Emily', verified: true, responseTime: '~30 min', memberSince: 2023 };
+const nate: Owner = { id: 'u11', firstName: 'Nate', verified: true, responseTime: '~2 h', memberSince: 2025 };
 const rafa: Owner = { id: 'u6', firstName: 'Rafa', verified: true, responseTime: '~2 h', memberSince: 2023 };
 
 const REVIEWS: Review[] = [
@@ -271,6 +276,84 @@ export const ITEMS: Item[] = [
     includes: ['Estacas', 'Sobreteto', 'Bolsa'],
     instantBook: false, insuranceIncluded: false, delivery: true, photoCount: 2,
     placeholder: ['#d6d3d1', '#57534e'],
+  }),
+
+  // ---------------- Malibu ----------------
+  item({
+    id: 'i25', cityId: 'malibu', categoryId: 'surf', title: `Longboard 9'6" Noserider`, neighborhood: 'Surfrider Beach',
+    distanceKm: 1.1, lat: 34.0353, lng: -118.6789, pricePerDayCents: 18000, depositCents: 150000,
+    rating: 4.9, reviewCount: 47, owner: jake, level: 'intermediario', highlight: 'Feita para a onda de Malibu',
+    description: 'Longboard clássica de bico largo, perfeita para as direitas longas de Surfrider Beach. Entrego no estacionamento do píer.',
+    includes: ['Leash', 'Parafina', 'Capa'],
+    instantBook: true, insuranceIncluded: true, delivery: true, photoCount: 3,
+    placeholder: ['#fdba74', '#c2410c'],
+  }),
+  item({
+    id: 'i26', cityId: 'malibu', categoryId: 'surf', title: `Shortboard 6'2" Performance`, neighborhood: 'Zuma Beach',
+    distanceKm: 9.8, lat: 34.0158, lng: -118.8228, pricePerDayCents: 16000, depositCents: 150000,
+    rating: 4.8, reviewCount: 22, owner: emily, level: 'avancado', highlight: 'Para o beach break de Zuma',
+    description: 'Shortboard leve e responsiva para as ondas cavadas de Zuma. Bom volume para quem já surfa com manobras.',
+    includes: ['Leash', 'Deck', 'Quilhas'],
+    instantBook: false, insuranceIncluded: true, delivery: false, photoCount: 2,
+    placeholder: ['#93c5fd', '#1e40af'],
+    bookedRanges: [{ start: '2027-01-08', end: '2027-01-10' }],
+  }),
+  item({
+    id: 'i27', cityId: 'malibu', categoryId: 'sup', title: `SUP 11' All Around`, neighborhood: 'Paradise Cove',
+    distanceKm: 4.6, lat: 34.0189, lng: -118.7883, pricePerDayCents: 20000, depositCents: 180000,
+    rating: 4.9, reviewCount: 31, owner: emily, highlight: 'Mar calmo e golfinhos',
+    description: 'SUP estável para remar na enseada de Paradise Cove, onde o mar costuma ser liso pela manhã. Às vezes aparecem golfinhos.',
+    includes: ['Remo', 'Colete', 'Leash'],
+    instantBook: true, insuranceIncluded: true, delivery: true, photoCount: 2,
+    placeholder: ['#67e8f9', '#155e75'],
+  }),
+  item({
+    id: 'i28', cityId: 'malibu', categoryId: 'bike', title: 'Bike cruiser de praia', neighborhood: 'Malibu Pier',
+    distanceKm: 0.6, lat: 34.0377, lng: -118.6773, pricePerDayCents: 9000, depositCents: 60000,
+    rating: 4.7, reviewCount: 19, owner: jake, highlight: 'Para pedalar pela PCH',
+    description: 'Cruiser confortável com guidão alto, ótima para ir do píer até os cafés da Pacific Coast Highway.',
+    includes: ['Cadeado', 'Capacete', 'Cestinha'],
+    instantBook: true, insuranceIncluded: false, delivery: true, photoCount: 2,
+    placeholder: ['#fde047', '#a16207'],
+  }),
+
+  // ---------------- Aspen ----------------
+  item({
+    id: 'i29', cityId: 'aspen', categoryId: 'ski', title: 'Kit ski 170 cm', neighborhood: 'Aspen Mountain',
+    distanceKm: 0.8, lat: 39.1868, lng: -106.8182, pricePerDayCents: 32000, depositCents: 300000,
+    rating: 4.9, reviewCount: 58, owner: nate, level: 'intermediario', highlight: 'Esquis, botas e bastões',
+    description: 'Kit completo all-mountain: esquis 170 cm, botas (tamanho a combinar) e bastões. Retire a duas quadras da gôndola.',
+    includes: ['Esquis', 'Botas', 'Bastões', 'Capacete'],
+    instantBook: true, insuranceIncluded: true, delivery: true, photoCount: 3,
+    placeholder: ['#e0f2fe', '#0369a1'],
+    bookedRanges: [{ start: '2027-01-02', end: '2027-01-04' }],
+  }),
+  item({
+    id: 'i30', cityId: 'aspen', categoryId: 'ski', title: 'Snowboard 156 cm', neighborhood: 'Snowmass',
+    distanceKm: 13.5, lat: 39.2084, lng: -106.9495, pricePerDayCents: 28000, depositCents: 250000,
+    rating: 4.8, reviewCount: 26, owner: emily, level: 'intermediario', highlight: 'Com botas e bindings',
+    description: 'Prancha de snowboard all-mountain com bindings regulados. Ideal para as pistas largas de Snowmass.',
+    includes: ['Prancha', 'Botas', 'Bindings'],
+    instantBook: false, insuranceIncluded: true, delivery: true, photoCount: 2,
+    placeholder: ['#ddd6fe', '#5b21b6'],
+  }),
+  item({
+    id: 'i31', cityId: 'aspen', categoryId: 'bike', title: 'Mountain bike full suspension', neighborhood: 'Smuggler Mountain',
+    distanceKm: 2.4, lat: 39.1965, lng: -106.8052, pricePerDayCents: 30000, depositCents: 300000,
+    rating: 4.9, reviewCount: 17, owner: nate, highlight: 'Para as trilhas do verão',
+    description: 'MTB com suspensão dianteira e traseira para as trilhas de Smuggler e Hunter Creek, de junho a outubro.',
+    includes: ['Capacete', 'Kit de reparo', 'Bomba'],
+    instantBook: false, insuranceIncluded: true, delivery: false, photoCount: 2,
+    placeholder: ['#bbf7d0', '#166534'],
+  }),
+  item({
+    id: 'i32', cityId: 'aspen', categoryId: 'camping', title: 'Barraca 2 pessoas 4 estações', neighborhood: 'Maroon Bells',
+    distanceKm: 14.2, lat: 39.0987, lng: -106.9411, pricePerDayCents: 15000, depositCents: 120000,
+    rating: 4.7, reviewCount: 11, owner: jake, highlight: 'Aguenta frio e vento',
+    description: 'Barraca leve para 2 pessoas, feita para montanha: aguenta vento e noites frias perto dos lagos de Maroon Bells.',
+    includes: ['Estacas', 'Sobreteto', 'Footprint'],
+    instantBook: true, insuranceIncluded: false, delivery: true, photoCount: 2,
+    placeholder: ['#d9f99d', '#365314'],
   }),
 ];
 
