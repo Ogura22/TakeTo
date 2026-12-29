@@ -1,33 +1,42 @@
 import Link from "next/link";
+import { Globe } from "lucide-react";
+import { PATHS, dict, type Locale, type PageKey } from "@/lib/i18n";
 import { appLinks } from "@/lib/links";
 import { ButtonLink, Logo } from "./ui";
 
-const NAV = [
-  { href: "/#como-funciona", label: "Como funciona" },
-  { href: "/#categorias", label: "Categorias" },
-  { href: "/#anunciar", label: "Para quem anuncia" },
-];
-
-export function Header() {
+export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
+  const t = dict[locale];
+  const outro: Locale = locale === "pt" ? "en" : "pt";
+  const home = PATHS.home[locale];
   return (
     <header className="sticky top-0 z-30 border-b bg-white/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" aria-label="TakeTo, página inicial">
+        <Link href={home} aria-label={t.homeAria}>
           <Logo />
         </Link>
         <nav className="hidden gap-7 text-sm text-muted-foreground md:flex">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="transition hover:text-ink">
+          {t.nav.map((n) => (
+            <a key={n.href} href={`${home}${n.href}`} className="transition hover:text-ink">
               {n.label}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-1.5">
+          <Link
+            href={PATHS[page][outro]}
+            hrefLang={dict[outro].htmlLang}
+            aria-label={t.switchTo.aria}
+            title={t.switchTo.aria}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 font-mono text-xs font-semibold text-muted-foreground transition hover:bg-muted hover:text-ink"
+          >
+            <Globe className="size-4" />
+            {t.switchTo.label}
+          </Link>
           <ButtonLink href={appLinks.reservas} variant="ghost" size="sm" className="hidden sm:inline-flex">
-            Entrar
+            {t.entrar}
           </ButtonLink>
           <ButtonLink href={appLinks.explorar} size="sm" className="shadow-none hover:translate-0 hover:shadow-none">
-            Abrir o app
+            {t.abrirApp}
           </ButtonLink>
         </div>
       </div>

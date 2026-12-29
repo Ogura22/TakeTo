@@ -1,11 +1,14 @@
 import {
   CATEGORIES,
   ITEMS,
+  currencyOf,
   formatDateRange,
+  formatItemPrice,
   formatPrice,
   getCity,
   getItem,
   type CategoryId,
+  type Currency,
   type Item,
 } from '@taketo/shared';
 import { router } from 'expo-router';
@@ -26,16 +29,21 @@ import { useStore } from '@/data/store';
 import { GRID_GAP, PAGE_PADDING, useResponsive } from '@/hooks/use-responsive';
 import { soon } from '@/lib/soon';
 
-const QUICK_FILTERS: QuickFilter[] = [
-  { id: 'instant', label: 'Reserva imediata', icon: 'bolt' },
-  { id: 'upTo80', label: 'Até R$ 80' },
-  { id: 'delivery', label: 'Entrega', icon: 'truck' },
-  { id: 'beginner', label: 'Iniciante' },
-];
+/** Teto do filtro "Até ..." na moeda de cada cidade. */
+const CHEAP_LIMIT_CENTS: Record<Currency, number> = { BRL: 8000, USD: 3000 };
+
+function quickFilters(currency: Currency): QuickFilter[] {
+  return [
+    { id: 'instant', label: 'Reserva imediata', icon: 'bolt' },
+    { id: 'cheap', label: `Até ${formatPrice(CHEAP_LIMIT_CENTS[currency], currency)}` },
+    { id: 'delivery', label: 'Entrega', icon: 'truck' },
+    { id: 'beginner', label: 'Iniciante' },
+  ];
+}
 
 const FILTER_TESTS: Record<string, (item: Item) => boolean> = {
   instant: (i) => i.instantBook,
-  upTo80: (i) => i.pricePerDayCents <= 8000,
+  cheap: (i) => i.pricePerDayCents <= CHEAP_LIMIT_CENTS[currencyOf(i)],
   delivery: (i) => i.delivery,
   beginner: (i) => i.level === 'iniciante',
 };
@@ -73,7 +81,7 @@ export default function ExploreScreen() {
   );
 
   const pins = useMemo(
-    () => items.map((i) => ({ id: i.id, lat: i.lat, lng: i.lng, label: formatPrice(i.pricePerDayCents) })),
+    () => items.map((i) => ({ id: i.id, lat: i.lat, lng: i.lng, label: formatItemPrice(i) })),
     [items],
   );
   const selectedItem = selectedPin ? getItem(selectedPin) : undefined;
@@ -117,7 +125,7 @@ export default function ExploreScreen() {
           setMode(m);
           setSelectedPin(null);
         }}
-        filters={QUICK_FILTERS}
+        filters={quickFilters(cityInfo.currency)}
         active={filters}
         onToggleFilter={(id) => setFilters((f) => toggle(f, id))}
       />

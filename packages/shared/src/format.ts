@@ -1,13 +1,19 @@
 import { daysInRange, parseDay } from './dates';
+import type { Currency } from './types';
 
-const brl = new Intl.NumberFormat('pt-BR', {
-  style: 'currency',
-  currency: 'BRL',
-  maximumFractionDigits: 0,
-});
+export type PriceLocale = 'pt-BR' | 'en-US';
 
-export function formatPrice(cents: number): string {
-  return brl.format(cents / 100);
+const formatters = new Map<string, Intl.NumberFormat>();
+
+/** Ex.: 6500 → "R$ 65"; em USD, "US$ 35" (pt-BR) ou "$35" (en-US). */
+export function formatPrice(cents: number, currency: Currency = 'BRL', locale: PriceLocale = 'pt-BR'): string {
+  const key = `${locale}:${currency}`;
+  let fmt = formatters.get(key);
+  if (!fmt) {
+    fmt = new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: 0 });
+    formatters.set(key, fmt);
+  }
+  return fmt.format(cents / 100);
 }
 
 export function formatRating(rating: number): string {

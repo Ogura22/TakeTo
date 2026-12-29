@@ -1,13 +1,18 @@
 import { daysInRange, isInRange, rangesOverlap, todayIso } from './dates';
-import type { Booking, BookingStatus, DateRange, Item, PickupMethod, Quote } from './types';
+import { currencyOf } from './mock';
+import type { Booking, BookingStatus, Currency, DateRange, Item, PickupMethod, Quote } from './types';
 
-/** Taxa fixa de entrega até o endereço do locatário. */
-export const DELIVERY_FEE_CENTS = 2000;
+/** Taxa fixa de entrega até o endereço do locatário, na moeda da cidade. */
+const DELIVERY_FEE_CENTS: Record<Currency, number> = { BRL: 2000, USD: 1000 };
+
+export function deliveryFeeCents(item: Item): number {
+  return DELIVERY_FEE_CENTS[currencyOf(item)];
+}
 
 export function quote(item: Item, range: DateRange, pickup: PickupMethod): Quote {
   const days = daysInRange(range);
   const subtotalCents = days * item.pricePerDayCents;
-  const deliveryCents = pickup === 'entrega' ? DELIVERY_FEE_CENTS : 0;
+  const deliveryCents = pickup === 'entrega' ? deliveryFeeCents(item) : 0;
   return {
     days,
     subtotalCents,

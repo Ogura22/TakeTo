@@ -17,11 +17,11 @@ export const metadata: Metadata = {
     template: "%s · TakeTo",
   },
   description:
-    "Prancha, SUP, bike, skate e barraca por dia, de quem tem o equipamento parado perto de você. Reserva, pagamento e caução no mesmo app.",
+    "Bike, ski, snowboard, SUP, skate e barraca por dia, de quem tem o equipamento parado perto de você. Reserva, pagamento e caução no mesmo app.",
   openGraph: {
-    title: "TakeTo — alugue a prancha, pegue a onda",
+    title: "TakeTo — alugue o equipamento, escolha a aventura",
     description: "Equipamento esportivo de quem mora perto, por dia.",
-    images: ["/fotos/hero.jpg"],
+    images: ["/fotos/hero-snow.jpg"],
     locale: "pt_BR",
     type: "website",
   },

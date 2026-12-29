@@ -21,7 +21,7 @@ rmSync(out, { recursive: true, force: true });
 cpSync(join(root, "apps/site/out"), out, { recursive: true });
 cpSync(join(root, "apps/mobile/dist"), join(out, "app"), { recursive: true });
 
-for (const f of ["index.html", "creditos.html", "app/index.html"]) {
+for (const f of ["index.html", "creditos.html", "en.html", "en/credits.html", "app/index.html"]) {
   if (!existsSync(join(out, f))) throw new Error(`Faltou ${f} no build`);
 }
 console.log(`\nPronto: ${out} (landing na raiz, app em /app)`);

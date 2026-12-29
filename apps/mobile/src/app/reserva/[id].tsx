@@ -2,10 +2,11 @@ import {
   BOOKING_FLOW,
   STEP_LABEL,
   canCancel,
+  currencyOf,
   formatDateRange,
   formatDay,
   formatDays,
-  formatPrice,
+  formatItemPrice,
   getItem,
   type Booking,
   type Item,
@@ -40,8 +41,8 @@ function NextStep({ booking, item, onPay }: { booking: Booking; item: Item; onPa
             {item.instantBook ? 'Reserva confirmada na hora!' : `${owner} aceitou seu pedido!`} Pague para garantir as
             datas.
           </Text>
-          <Button label={`Pagar ${formatPrice(booking.quote.totalCents)}`} onPress={onPay} />
-          <Text style={styles.small}>Cartão ou Pix. A caução de {formatPrice(booking.quote.depositCents)} fica só bloqueada.</Text>
+          <Button label={`Pagar ${formatItemPrice(item, booking.quote.totalCents)}`} onPress={onPay} />
+          <Text style={styles.small}>{currencyOf(item) === 'BRL' ? 'Cartão ou Pix.' : 'Cartão.'} A caução de {formatItemPrice(item, booking.quote.depositCents)} fica só bloqueada.</Text>
         </View>
       );
     case 'paga':
@@ -156,23 +157,23 @@ export default function BookingScreen() {
           <Text style={styles.h2}>Resumo</Text>
           <View style={styles.line}>
             <Text style={styles.lineText}>
-              {formatPrice(item.pricePerDayCents)} × {formatDays(booking.quote.days)}
+              {formatItemPrice(item, item.pricePerDayCents)} × {formatDays(booking.quote.days)}
             </Text>
-            <Text style={styles.lineText}>{formatPrice(booking.quote.subtotalCents)}</Text>
+            <Text style={styles.lineText}>{formatItemPrice(item, booking.quote.subtotalCents)}</Text>
           </View>
           {booking.quote.deliveryCents > 0 && (
             <View style={styles.line}>
               <Text style={styles.lineText}>Entrega e busca</Text>
-              <Text style={styles.lineText}>{formatPrice(booking.quote.deliveryCents)}</Text>
+              <Text style={styles.lineText}>{formatItemPrice(item, booking.quote.deliveryCents)}</Text>
             </View>
           )}
           <View style={styles.line}>
             <Text style={styles.total}>Total</Text>
-            <Text style={styles.total}>{formatPrice(booking.quote.totalCents)}</Text>
+            <Text style={styles.total}>{formatItemPrice(item, booking.quote.totalCents)}</Text>
           </View>
           <Text style={styles.small}>
             {booking.pickup === 'entrega' ? 'Entrega no seu endereço' : `Retirada em ${item.neighborhood}`} · caução de{' '}
-            {formatPrice(booking.quote.depositCents)}
+            {formatItemPrice(item, booking.quote.depositCents)}
           </Text>
           {booking.message && <Text style={styles.message}>“{booking.message}”</Text>}
           <View style={styles.map}>

@@ -1,4 +1,4 @@
-import { formatDistance, formatPrice, formatRating, type Item } from '@taketo/shared';
+import { formatDistance, formatItemPrice, formatRating, type Item } from '@taketo/shared';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
@@ -35,7 +35,7 @@ export function ItemCard({ item, saved, onToggleSave, onPress, style }: Props) {
         onHoverIn={() => setHovered(true)}
         onHoverOut={() => setHovered(false)}
         accessibilityRole="button"
-        accessibilityLabel={`${item.title}, ${formatPrice(item.pricePerDayCents)} por dia, nota ${formatRating(item.rating)}`}
+        accessibilityLabel={`${item.title}, ${formatItemPrice(item, item.pricePerDayCents)} por dia, nota ${formatRating(item.rating)}`}
         style={({ pressed }) => pressed && styles.pressed}>
         <ItemPhoto item={item} size={72} style={styles.photo}>
           {badge && (
@@ -77,7 +77,7 @@ export function ItemCard({ item, saved, onToggleSave, onPress, style }: Props) {
               {item.owner.verified && <Icon name="verified" size={13} color={colors.brand} />}
             </View>
             <Text style={styles.price}>
-              <Text style={styles.priceValue}>{formatPrice(item.pricePerDayCents)}</Text> /dia
+              <Text style={styles.priceValue}>{formatItemPrice(item, item.pricePerDayCents)}</Text> /dia
             </Text>
           </View>
         </View>

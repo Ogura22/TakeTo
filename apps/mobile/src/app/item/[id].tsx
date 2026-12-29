@@ -1,4 +1,4 @@
-import { formatPrice, formatRating, getCity, getItem, type Item } from '@taketo/shared';
+import { formatItemPrice, formatRating, getCity, getItem, type Item } from '@taketo/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -60,9 +60,9 @@ function BookBox({ item, onBook }: { item: Item; onBook: () => void }) {
   return (
     <Card style={styles.bookBox}>
       <Text style={styles.bookPrice}>
-        {formatPrice(item.pricePerDayCents)} <Text style={styles.bookPer}>/dia</Text>
+        {formatItemPrice(item, item.pricePerDayCents)} <Text style={styles.bookPer}>/dia</Text>
       </Text>
-      <Text style={styles.bookNote}>Taxas incluídas · caução de {formatPrice(item.depositCents)}</Text>
+      <Text style={styles.bookNote}>Taxas incluídas · caução de {formatItemPrice(item, item.depositCents)}</Text>
       <Button label="Escolher datas" onPress={onBook} style={{ marginTop: 16 }} />
       <Text style={styles.bookHint}>
         {item.instantBook ? 'Reserva imediata: confirmada na hora.' : 'Você só paga depois que o dono aceitar.'}
@@ -178,7 +178,7 @@ export default function ItemScreen() {
 
       <Text style={styles.h2}>Bom saber</Text>
       <Text style={[styles.body, styles.muted]}>
-        A caução de {formatPrice(item.depositCents)} fica só bloqueada no cartão e é liberada quando o dono confirma a
+        A caução de {formatItemPrice(item, item.depositCents)} fica só bloqueada no cartão e é liberada quando o dono confirma a
         devolução. Cancelamento grátis até 24 h antes da retirada.
       </Text>
     </View>
@@ -228,7 +228,7 @@ export default function ItemScreen() {
       <View style={[styles.bar, { paddingBottom: 12 + insets.bottom }]}>
         <View style={{ flex: 1 }}>
           <Text style={styles.barPrice}>
-            {formatPrice(item.pricePerDayCents)} <Text style={styles.bookPer}>/dia</Text>
+            {formatItemPrice(item, item.pricePerDayCents)} <Text style={styles.bookPer}>/dia</Text>
           </Text>
           <Text style={styles.barNote}>Taxas incluídas</Text>
         </View>

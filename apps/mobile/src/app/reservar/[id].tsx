@@ -1,10 +1,10 @@
 import {
-  DELIVERY_FEE_CENTS,
   busyRanges,
+  deliveryFeeCents,
   formatDateRange,
   formatDay,
   formatDays,
-  formatPrice,
+  formatItemPrice,
   getItem,
   isRangeAvailable,
   quote,
@@ -126,7 +126,7 @@ export default function RequestBookingScreen() {
           <PickupOption
             title="Receber em casa"
             detail="O dono leva e busca no seu endereço"
-            price={`+ ${formatPrice(DELIVERY_FEE_CENTS)}`}
+            price={`+ ${formatItemPrice(item, deliveryFeeCents(item))}`}
             on={pickup === 'entrega'}
             onPress={() => setPickup('entrega')}
           />
@@ -152,12 +152,12 @@ export default function RequestBookingScreen() {
       <Divider />
       {q ? (
         <>
-          <Line label={`${formatPrice(item.pricePerDayCents)} × ${formatDays(q.days)}`} value={formatPrice(q.subtotalCents)} />
-          {q.deliveryCents > 0 && <Line label="Entrega e busca" value={formatPrice(q.deliveryCents)} />}
+          <Line label={`${formatItemPrice(item, item.pricePerDayCents)} × ${formatDays(q.days)}`} value={formatItemPrice(item, q.subtotalCents)} />
+          {q.deliveryCents > 0 && <Line label="Entrega e busca" value={formatItemPrice(item, q.deliveryCents)} />}
           <View style={styles.totalSep} />
-          <Line label="Total" value={formatPrice(q.totalCents)} strong />
+          <Line label="Total" value={formatItemPrice(item, q.totalCents)} strong />
           <Text style={styles.deposit}>
-            + caução de {formatPrice(q.depositCents)} bloqueada no cartão e liberada na devolução.
+            + caução de {formatItemPrice(item, q.depositCents)} bloqueada no cartão e liberada na devolução.
           </Text>
         </>
       ) : (
@@ -199,7 +199,7 @@ export default function RequestBookingScreen() {
       </ScrollView>
       <View style={[styles.bar, { paddingBottom: 12 + insets.bottom }]}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.barTotal}>{q ? formatPrice(q.totalCents) : '—'}</Text>
+          <Text style={styles.barTotal}>{q ? formatItemPrice(item, q.totalCents) : '—'}</Text>
           <Text style={styles.barNote}>{q ? `${formatDays(q.days)} · total` : 'Escolha as datas'}</Text>
         </View>
         <Button label={cta} onPress={submit} disabled={!range} loading={sending} style={styles.barBtn} />

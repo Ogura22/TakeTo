@@ -12,6 +12,9 @@ export type Category = {
 
 export type CityId = 'rj' | 'sp' | 'floripa' | 'malibu' | 'aspen';
 
+/** Moeda em que os preços de uma cidade são anunciados e cobrados. */
+export type Currency = 'BRL' | 'USD';
+
 export type City = {
   id: CityId;
   /** Ex.: "Rio de Janeiro, RJ". */
@@ -19,6 +22,7 @@ export type City = {
   short: string;
   lat: number;
   lng: number;
+  currency: Currency;
 };
 
 export type Owner = {
@@ -48,7 +52,7 @@ export type Item = {
   /** Localização aproximada: o endereço exato só vai após a reserva. */
   lat: number;
   lng: number;
-  /** Preço por dia em centavos, já com as taxas da plataforma. */
+  /** Preço por dia em centavos da moeda da cidade, já com as taxas da plataforma. */
   pricePerDayCents: number;
   /** Caução bloqueada no cartão e devolvida após a devolução do item. */
   depositCents: number;

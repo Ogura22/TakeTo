@@ -1,4 +1,4 @@
-import { STATUS_LABEL, formatPrice, formatRating, type BookingStatus, type Item } from '@taketo/shared';
+import { STATUS_LABEL, formatItemPrice, formatRating, type BookingStatus, type Item } from '@taketo/shared';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
@@ -42,7 +42,7 @@ export function ItemRow({
           </Text>
         ) : (
           <Text style={styles.subtitle}>
-            <Text style={styles.price}>{formatPrice(item.pricePerDayCents)}</Text> /dia
+            <Text style={styles.price}>{formatItemPrice(item, item.pricePerDayCents)}</Text> /dia
           </Text>
         )}
         {footer && <View style={styles.footer}>{footer}</View>}
